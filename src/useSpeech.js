@@ -41,14 +41,14 @@ export function useSpeech() {
             player.current = audio;
             audio.playbackRate = rate;
             audio.onended = resolve;
-            audio.onerror = () => reject(new Error('โหลดไฟล์เสียงไม่ได้ ลองกดฟังอีกครั้ง'));
-            audio.play().catch(() => reject(new Error('เริ่มเล่นเสียงไม่ได้ ลองกดฟังอีกครั้ง')));
+            audio.onerror = () => reject(new Error('ໂຫຼດໄຟລ໌ສຽງບໍ່ສຳເລັດ. ລອງກົດຟັງອີກຄັ້ງ.'));
+            audio.play().catch(() => reject(new Error('ເລີ່ມຫຼິ້ນສຽງບໍ່ໄດ້. ລອງກົດຟັງອີກຄັ້ງ.')));
             return;
           }
           const engine = window.speechSynthesis;
           const voice = engine?.getVoices().find(v => /^vi(?:[-_]|$)/i.test(v.lang));
           if (!voice) {
-            reject(new Error('อุปกรณ์นี้ยังไม่มีเสียงเวียดนาม กรุณาเพิ่มเสียง Tiếng Việt ในการตั้งค่าเสียงของอุปกรณ์ หรือเปิดใช้ไฟล์เสียง OpenAI สำหรับเว็บนี้'));
+            reject(new Error('ອຸປະກອນນີ້ຍັງບໍ່ມີສຽງອ່ານພາສາຫວຽດນາມ. ກະລຸນາເພີ່ມສຽງ Tiếng Việt ໃນການຕັ້ງຄ່າສຽງຂອງອຸປະກອນ.'));
             return;
           }
           const message = new SpeechSynthesisUtterance(text);
@@ -57,7 +57,7 @@ export function useSpeech() {
           message.voice = voice;
           message.rate = rate * 0.88;
           message.onend = resolve;
-          message.onerror = () => reject(new Error('เล่นเสียงบนอุปกรณ์ไม่ได้ ลองเลือกฟังอีกครั้ง'));
+          message.onerror = () => reject(new Error('ຫຼິ້ນສຽງໃນອຸປະກອນບໍ່ໄດ້. ລອງກົດຟັງອີກຄັ້ງ.'));
           engine.speak(message);
         });
       }
