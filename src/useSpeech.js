@@ -13,8 +13,11 @@ export function useSpeech() {
   const settle = useRef(null);
   function stop() {
     serial.current++;
-    player.current?.pause();
-    player.current = null;
+    if (player.current) {
+      player.current.onended = null;
+      player.current.onerror = null;
+      player.current.pause();
+    }
     window.speechSynthesis?.cancel();
     settle.current?.();
     settle.current = null;
@@ -37,8 +40,9 @@ export function useSpeech() {
         await new Promise((resolve, reject) => {
           settle.current = resolve;
           if (manifest[text]) {
-            const audio = new Audio(import.meta.env.BASE_URL + manifest[text]);
-            player.current = audio;
+            // Mobile browsers grant playback permission to the element tapped into use.
+            const audio = (player.current ??= new Audio());
+            audio.src = import.meta.env.BASE_URL + manifest[text];
             audio.playbackRate = rate;
             audio.onended = resolve;
             audio.onerror = () => reject(new Error('ໂຫຼດໄຟລ໌ສຽງບໍ່ສຳເລັດ. ລອງກົດຟັງອີກຄັ້ງ.'));

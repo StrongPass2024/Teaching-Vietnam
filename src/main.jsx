@@ -52,7 +52,7 @@ function App() {
   const lines = lesson.lines.map((line, i) => ({ id: lesson.id + ':line' + i, text:line[1] }));
   const words = allWords.filter(w => w.lesson === lesson);
   const isPlaying = lines.some(line => line.id === speech.active);
-  const audioLabel = hasRecordings ? 'ສຽງອ່ານ AI ຈາກ OpenAI' : 'ສຽງອ່ານຈາກອຸປະກອນ';
+  const audioLabel = hasRecordings ? 'ສຽງອ່ານສັງເຄາະພາສາຫວຽດນາມ' : 'ສຽງອ່ານຈາກອຸປະກອນ';
   function resetAudio() { speech.stop(); speech.setError(''); }
   function navigate(next) {
     resetAudio(); setPage(next); setQuery(''); setSelection(null);
