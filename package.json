@@ -1,0 +1,23 @@
+{
+  "name": "vietnote",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview --configLoader native",
+    "audio": "node scripts/generate-audio.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-native-web": "0.21.4",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.1",
+    "tailwindcss": "4.2.2",
+    "@tailwindcss/vite": "4.2.2"
+  }
+}
